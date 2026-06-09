@@ -3,26 +3,40 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
+import { MainLayout } from "@/components/layout/MainLayout";
+
+import Dashboard from "@/pages/dashboard";
+import Projects from "@/pages/projects";
+import NewProject from "@/pages/new-project";
+import ProjectDetail from "@/pages/project-detail";
+import ContentPacks from "@/pages/content-packs";
+import ContentDetail from "@/pages/content-detail";
+import StatusBoard from "@/pages/status-board";
+import Integrations from "@/pages/integrations";
+import GenerateHub from "@/pages/generate";
+import Templates from "@/pages/templates";
+import Calendar from "@/pages/calendar";
 
 const queryClient = new QueryClient();
 
-function Home() {
-  return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <div className="text-center">
-        <h1 className="text-2xl font-bold text-gray-900">Replit Agent is building...</h1>
-        <p className="mt-2 text-sm text-gray-600">Your app will appear here once it's ready.</p>
-      </div>
-    </div>
-  );
-}
-
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={Home} />
-      <Route component={NotFound} />
-    </Switch>
+    <MainLayout>
+      <Switch>
+        <Route path="/" component={Dashboard} />
+        <Route path="/projects" component={Projects} />
+        <Route path="/projects/new" component={NewProject} />
+        <Route path="/projects/:id" component={ProjectDetail} />
+        <Route path="/generate" component={GenerateHub} />
+        <Route path="/content" component={ContentPacks} />
+        <Route path="/content/:id" component={ContentDetail} />
+        <Route path="/calendar" component={Calendar} />
+        <Route path="/status-board" component={StatusBoard} />
+        <Route path="/templates" component={Templates} />
+        <Route path="/integrations" component={Integrations} />
+        <Route component={NotFound} />
+      </Switch>
+    </MainLayout>
   );
 }
 
