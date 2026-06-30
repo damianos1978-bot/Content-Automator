@@ -1,0 +1,18 @@
+PROJECT: D-CORE Auto Publisher
+ARCHIVE_DATE: 2026-06-30
+STATUS: ARCHIVED
+STATUS: EXTRACTED_AND_ARCHIVED
+STATUS: MIGRATION_COMPLETED
+DEVELOPMENT: PERMANENTLY STOPPED
+LIVE_APP_MODIFIED: NO
+SOURCE_PRESERVED_AT: artifacts/dcore-publisher + artifacts/api-server
+
+WEBSITE_BUNDLE_FILES: 8
+OS_BUNDLE_FILES: 25
+TOTAL_FILES_EXTRACTED: 33
+
+OWNER_REVIEW_REQUIRED:
+  - opengraph.jpg (copyright check)
+  - demo-projects.json (client name consent x5)
+  - ai-engine/generate.ts (hardcoded COMPANY constant — must be DB-driven)
+  - content_packs DB rows id=1,2 (AI copy review before publishing)
