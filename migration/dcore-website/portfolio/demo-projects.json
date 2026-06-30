@@ -1,0 +1,46 @@
+{
+  "ownerReviewRequired": true,
+  "note": "Client names below must be verified by owner before publishing. These may be real clients — confirm consent before using on public website.",
+  "projects": [
+    {
+      "title": "Loft Conversion – Harrow",
+      "description": "Full loft conversion with dormer extension, 2 bedrooms added, en-suite bathroom, Velux windows throughout",
+      "projectType": "Loft Conversion",
+      "location": "Harrow, London",
+      "clientName": "Mr & Mrs Patel",
+      "status": "ready"
+    },
+    {
+      "title": "Kitchen Refit – Ealing",
+      "description": "Complete kitchen strip and refit, quartz worktops, integrated appliances, open plan layout",
+      "projectType": "Kitchen",
+      "location": "Ealing, London",
+      "clientName": "Sarah Thompson",
+      "status": "ready"
+    },
+    {
+      "title": "House Extension – Northolt",
+      "description": "Two-storey rear extension, 35sqm ground floor kitchen-diner, master bedroom above, bi-fold doors",
+      "projectType": "House Extension",
+      "location": "Northolt, London",
+      "clientName": "The Joneses",
+      "status": "draft"
+    },
+    {
+      "title": "Bathroom Renovation – Wembley",
+      "description": "Luxury bathroom with walk-in shower, freestanding bath, underfloor heating, Italian porcelain tiles",
+      "projectType": "Bathroom",
+      "location": "Wembley, London",
+      "clientName": "David Okafor",
+      "status": "ready"
+    },
+    {
+      "title": "Driveway – Greenford",
+      "description": "Block paving driveway with drainage solution, parking for 3 cars, brick border",
+      "projectType": "Driveway",
+      "location": "Greenford, London",
+      "clientName": "Mrs Ahmed",
+      "status": "draft"
+    }
+  ]
+}

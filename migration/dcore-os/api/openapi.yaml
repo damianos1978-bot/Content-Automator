@@ -1,0 +1,803 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: D-CORE Auto Publisher API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: projects
+    description: Construction project management
+  - name: content
+    description: Content pack management
+  - name: templates
+    description: Reusable content templates
+  - name: calendar
+    description: Weekly content calendar
+  - name: generate
+    description: AI content generation
+
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      summary: List all projects
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+          required: false
+        - in: query
+          name: projectType
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      summary: Create a new project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      summary: Get a project by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      summary: Update a project
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      summary: Delete a project
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "204":
+          description: Deleted
+
+  /projects/{id}/media:
+    post:
+      operationId: uploadProjectMedia
+      tags: [projects]
+      summary: Upload media files to a project (multipart)
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Uploaded media list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MediaFile"
+
+  /projects/stats:
+    get:
+      operationId: getProjectStats
+      tags: [projects]
+      summary: Dashboard summary stats
+      responses:
+        "200":
+          description: Stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProjectStats"
+
+  /content:
+    get:
+      operationId: listContentPacks
+      tags: [content]
+      summary: List all content packs
+      parameters:
+        - in: query
+          name: projectId
+          schema:
+            type: integer
+          required: false
+        - in: query
+          name: status
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: List of content packs
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContentPack"
+
+  /content/{id}:
+    get:
+      operationId: getContentPack
+      tags: [content]
+      summary: Get a content pack by ID
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+    patch:
+      operationId: updateContentPack
+      tags: [content]
+      summary: Update a content pack
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContentPackUpdate"
+      responses:
+        "200":
+          description: Updated content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /content/{id}/approve:
+    post:
+      operationId: approveContentPack
+      tags: [content]
+      summary: Approve all content in a pack
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Approved content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /content/{id}/mark-posted:
+    post:
+      operationId: markContentPosted
+      tags: [content]
+      summary: Mark content pack as posted
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Updated content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /content/{id}/schedule:
+    post:
+      operationId: scheduleContentPack
+      tags: [content]
+      summary: Schedule a content pack
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScheduleInput"
+      responses:
+        "200":
+          description: Scheduled content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /generate:
+    post:
+      operationId: generateContentPack
+      tags: [generate]
+      summary: Generate a complete content pack for a project using AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GenerateInput"
+      responses:
+        "201":
+          description: Generated content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /generate/{id}/regenerate:
+    post:
+      operationId: regenerateContentPack
+      tags: [generate]
+      summary: Regenerate content pack for a project
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "200":
+          description: Regenerated content pack
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPack"
+
+  /templates:
+    get:
+      operationId: listTemplates
+      tags: [templates]
+      summary: List all templates
+      parameters:
+        - in: query
+          name: projectType
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: List of templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Template"
+    post:
+      operationId: createTemplate
+      tags: [templates]
+      summary: Create a template
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateInput"
+      responses:
+        "201":
+          description: Created template
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Template"
+
+  /templates/{id}:
+    patch:
+      operationId: updateTemplate
+      tags: [templates]
+      summary: Update a template
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateUpdate"
+      responses:
+        "200":
+          description: Updated template
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Template"
+    delete:
+      operationId: deleteTemplate
+      tags: [templates]
+      summary: Delete a template
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        "204":
+          description: Deleted
+
+  /calendar:
+    get:
+      operationId: getCalendar
+      tags: [calendar]
+      summary: Get weekly content calendar
+      parameters:
+        - in: query
+          name: weekStart
+          schema:
+            type: string
+          required: false
+      responses:
+        "200":
+          description: Calendar entries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CalendarEntry"
+
+  /status-board:
+    get:
+      operationId: getStatusBoard
+      tags: [content]
+      summary: Get status board grouping content packs by status
+      responses:
+        "200":
+          description: Status board
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusBoard"
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    Project:
+      type: object
+      required: [id, title, projectType, status, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        projectType:
+          type: string
+        location:
+          type: ["string", "null"]
+        clientName:
+          type: ["string", "null"]
+        status:
+          type: string
+        mediaFiles:
+          type: array
+          items:
+            $ref: "#/components/schemas/MediaFile"
+        contentPackId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    ProjectInput:
+      type: object
+      required: [title, projectType]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        projectType:
+          type: string
+        location:
+          type: string
+        clientName:
+          type: string
+
+    ProjectUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        projectType:
+          type: string
+        location:
+          type: string
+        clientName:
+          type: string
+        status:
+          type: string
+
+    MediaFile:
+      type: object
+      required: [id, filename, url, type]
+      properties:
+        id:
+          type: integer
+        filename:
+          type: string
+        url:
+          type: string
+        type:
+          type: string
+        size:
+          type: ["integer", "null"]
+
+    ProjectStats:
+      type: object
+      required: [total, draft, approved, scheduled, posted, thisWeek]
+      properties:
+        total:
+          type: integer
+        draft:
+          type: integer
+        approved:
+          type: integer
+        scheduled:
+          type: integer
+        posted:
+          type: integer
+        thisWeek:
+          type: integer
+        byType:
+          type: array
+          items:
+            type: object
+            required: [projectType, count]
+            properties:
+              projectType:
+                type: string
+              count:
+                type: integer
+
+    ContentPack:
+      type: object
+      required: [id, projectId, status, createdAt]
+      properties:
+        id:
+          type: integer
+        projectId:
+          type: integer
+        projectTitle:
+          type: ["string", "null"]
+        projectType:
+          type: ["string", "null"]
+        status:
+          type: string
+        scheduledAt:
+          type: ["string", "null"]
+        googleBusiness:
+          type: ["string", "null"]
+        facebookPost:
+          type: ["string", "null"]
+        instagramCaption:
+          type: ["string", "null"]
+        linkedinPost:
+          type: ["string", "null"]
+        pinterestTitle:
+          type: ["string", "null"]
+        pinterestDescription:
+          type: ["string", "null"]
+        youtubeTitle:
+          type: ["string", "null"]
+        youtubeDescription:
+          type: ["string", "null"]
+        blogDraft:
+          type: ["string", "null"]
+        seoTitle:
+          type: ["string", "null"]
+        seoMetaDescription:
+          type: ["string", "null"]
+        imageAltText:
+          type: ["string", "null"]
+        hashtags:
+          type: ["string", "null"]
+        localKeywords:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ContentPackUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+        googleBusiness:
+          type: string
+        facebookPost:
+          type: string
+        instagramCaption:
+          type: string
+        linkedinPost:
+          type: string
+        pinterestTitle:
+          type: string
+        pinterestDescription:
+          type: string
+        youtubeTitle:
+          type: string
+        youtubeDescription:
+          type: string
+        blogDraft:
+          type: string
+        seoTitle:
+          type: string
+        seoMetaDescription:
+          type: string
+        imageAltText:
+          type: string
+        hashtags:
+          type: string
+        localKeywords:
+          type: string
+
+    ScheduleInput:
+      type: object
+      required: [scheduledAt]
+      properties:
+        scheduledAt:
+          type: string
+
+    GenerateInput:
+      type: object
+      required: [projectId]
+      properties:
+        projectId:
+          type: integer
+        customNotes:
+          type: string
+
+    Template:
+      type: object
+      required: [id, name, projectType, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        projectType:
+          type: string
+        googleBusiness:
+          type: ["string", "null"]
+        facebookPost:
+          type: ["string", "null"]
+        instagramCaption:
+          type: ["string", "null"]
+        linkedinPost:
+          type: ["string", "null"]
+        pinterestTitle:
+          type: ["string", "null"]
+        pinterestDescription:
+          type: ["string", "null"]
+        youtubeTitle:
+          type: ["string", "null"]
+        youtubeDescription:
+          type: ["string", "null"]
+        blogDraft:
+          type: ["string", "null"]
+        hashtags:
+          type: ["string", "null"]
+        localKeywords:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TemplateInput:
+      type: object
+      required: [name, projectType]
+      properties:
+        name:
+          type: string
+        projectType:
+          type: string
+        googleBusiness:
+          type: string
+        facebookPost:
+          type: string
+        instagramCaption:
+          type: string
+        linkedinPost:
+          type: string
+        pinterestTitle:
+          type: string
+        pinterestDescription:
+          type: string
+        youtubeTitle:
+          type: string
+        youtubeDescription:
+          type: string
+        blogDraft:
+          type: string
+        hashtags:
+          type: string
+        localKeywords:
+          type: string
+
+    TemplateUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        googleBusiness:
+          type: string
+        facebookPost:
+          type: string
+        instagramCaption:
+          type: string
+        linkedinPost:
+          type: string
+        pinterestTitle:
+          type: string
+        pinterestDescription:
+          type: string
+        youtubeTitle:
+          type: string
+        youtubeDescription:
+          type: string
+        blogDraft:
+          type: string
+        hashtags:
+          type: string
+        localKeywords:
+          type: string
+
+    CalendarEntry:
+      type: object
+      required: [id, date, contentPackId, projectTitle, projectType, status]
+      properties:
+        id:
+          type: integer
+        date:
+          type: string
+        contentPackId:
+          type: integer
+        projectTitle:
+          type: string
+        projectType:
+          type: string
+        status:
+          type: string
+        platforms:
+          type: array
+          items:
+            type: string
+
+    StatusBoard:
+      type: object
+      required: [draft, needsReview, approved, scheduled, posted, failed, pendingConnection]
+      properties:
+        draft:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        needsReview:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        approved:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        scheduled:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        posted:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        failed:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"
+        pendingConnection:
+          type: array
+          items:
+            $ref: "#/components/schemas/ContentPack"

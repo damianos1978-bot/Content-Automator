@@ -1,0 +1,75 @@
+{
+  "colors": {
+    "primary": {
+      "name": "Construction Orange",
+      "hsl": "hsl(24, 95%, 53%)",
+      "hex": "#f97316",
+      "usage": "Primary CTA buttons, accents, highlights, active nav indicators"
+    },
+    "background": {
+      "name": "Dark Navy",
+      "hsl": "hsl(216, 50%, 12%)",
+      "hex": "#0f1b2d",
+      "usage": "Page background"
+    },
+    "sidebar": {
+      "name": "Deep Navy",
+      "hsl": "hsl(216, 50%, 10%)",
+      "hex": "#0c1624",
+      "usage": "Sidebar / navigation panel background"
+    },
+    "card": {
+      "name": "Card Navy",
+      "hsl": "hsl(216, 45%, 15%)",
+      "usage": "Card surfaces"
+    },
+    "border": {
+      "hsl": "hsl(216, 40%, 20%)",
+      "usage": "All borders and dividers"
+    },
+    "muted": {
+      "hsl": "hsl(216, 40%, 18%)",
+      "usage": "Muted / secondary backgrounds"
+    },
+    "foreground": {
+      "hsl": "hsl(210, 40%, 98%)",
+      "usage": "Primary text"
+    },
+    "mutedForeground": {
+      "hsl": "hsl(215, 20%, 65%)",
+      "usage": "Secondary / placeholder text"
+    },
+    "ring": {
+      "hsl": "hsl(24, 95%, 53%)",
+      "usage": "Focus rings — same as primary orange"
+    },
+    "chart": {
+      "orange": "hsl(24, 95%, 53%)",
+      "blue": "hsl(216, 40%, 40%)",
+      "green": "hsl(142, 71%, 45%)",
+      "yellow": "hsl(43, 74%, 66%)",
+      "lightOrange": "hsl(27, 87%, 67%)"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Outfit",
+      "weights": [400, 500, 600, 700, 800, 900],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap",
+      "usage": "All headings h1–h6, logo text, bold UI labels"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": [400, 500, 600, 700],
+      "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "usage": "Body text, paragraphs, UI controls"
+    }
+  },
+  "radius": {
+    "sm": "calc(0.25rem - 4px)",
+    "md": "calc(0.25rem - 2px)",
+    "lg": "0.25rem",
+    "xl": "calc(0.25rem + 4px)"
+  },
+  "colorScheme": "dark-only"
+}

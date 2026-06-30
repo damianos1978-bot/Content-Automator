@@ -1,0 +1,16 @@
+STATUS: MIGRATION_COMPLETED
+PROJECT: D-CORE Auto Publisher
+SOURCE: artifacts/dcore-publisher + artifacts/api-server
+DATE: 2026-06-30
+TARGETS: D-Core Construction Website, DCORE Operating System
+ARCHIVED: YES — no further development
+
+ITEMS TRANSFERRED TO D-CORE WEBSITE: 8
+ITEMS TRANSFERRED TO DCORE OS: 22
+TOTAL TRANSFERRED: 30
+BLOCKED ITEMS: 6 (social OAuth, published posts, media files, AI history, OG image review, client name consent)
+
+This project is permanently archived.
+No new features will be added.
+No further development will occur.
+The application remains accessible as a reference at artifacts/dcore-publisher.
