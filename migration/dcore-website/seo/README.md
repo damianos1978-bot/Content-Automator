@@ -7,20 +7,7 @@ These contain ready-to-use SEO copy, pending owner review.
 
 **Retrieve with:**
 ```sql
-SELECT
-  id,
-  project_id,
-  status,
-  seo_title,
-  seo_meta_description,
-  image_alt_text,
-  local_keywords,
-  hashtags,
-  blog_draft,
-  google_business,
-  created_at
-FROM content_packs
-WHERE id IN (1, 2);
+SELECT * FROM content_packs WHERE id IN (1, 2);
 ```
 
 **Pack #1** — Loft Conversion, Harrow — status: `approved`
