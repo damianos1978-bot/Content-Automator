@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "IETMzhKCSGbj0Q5NujfN0"
+uri = "file://dcore_auto_publisher_migration.zip"
+type = "unspecified"
+title = "D-CORE Auto Publisher — Migration Package"
